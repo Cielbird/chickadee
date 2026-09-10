@@ -1,5 +1,5 @@
 use crate::{
-    Collider, Scene, component::{ComponentId, ComponentStore}, entity::{EntityId, transform::TransformComponent}
+    Collider, Scene, component::{ComponentId, ComponentPool}, entity::{EntityId, transform::TransformComponent},
 };
 
 pub struct CollisionArena {
@@ -18,7 +18,7 @@ impl CollisionArena {
         }
     }
 
-    pub fn collider_pass(&mut self, components: &mut ComponentStore) {
+    pub fn collider_pass(&mut self, components: &mut ComponentPool) {
         let num_dynamic = self.dynamic_colliders.len();
         let num_static = self.static_colliders.len();
         if !(num_dynamic >= 1 && (num_static + num_dynamic) >= 2) {
@@ -32,7 +32,7 @@ impl CollisionArena {
             for b_collider in self.dynamic_colliders.iter().skip(a_idx + 1) {
                 let ColliderInfo(col_b, b, b_trans) = b_collider;
                 // an entity cannot collide with itself
-                if a == b || a_trans == b_trans{
+                if a == b || a_trans == b_trans {
                     continue;
                 }
 
@@ -64,7 +64,7 @@ impl CollisionArena {
             for b_collider in self.static_colliders.iter() {
                 let ColliderInfo(col_b, b, b_trans) = b_collider;
                 // an entity cannot collide with itself
-                if a == b || a_trans == b_trans{
+                if a == b || a_trans == b_trans {
                     continue;
                 }
 

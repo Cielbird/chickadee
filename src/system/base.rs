@@ -1,4 +1,4 @@
-use crate::component::ComponentPool;
+use crate::{component::ComponentPool, system::SystemArgs};
 
 pub enum SystemResult {
     Ok,
@@ -38,12 +38,7 @@ impl<A: SystemArgs> SystemFn for SystemFnWrapper<A> {
 
 // for implementing SystemFn trait
 struct SystemFnWrapper<A: SystemArgs> {
-    inner: SystemFnType<A>
+    inner: SystemFnType<A>,
 }
 
 pub type SystemFnType<A> = for<'a> fn(<A as SystemArgs>::Item<'a>) -> SystemResult;
-
-pub trait SystemArgs: Sized + 'static {
-    type Item<'a>;
-    fn query<'a>(pool: &'a mut ComponentPool) -> Option<Self::Item<'a>>;
-}
