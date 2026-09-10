@@ -1,5 +1,5 @@
 use std::{
-    any::{self, Any, TypeId},
+    any::{self, Any},
     sync::TryLockResult,
 };
 

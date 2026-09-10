@@ -1,10 +1,9 @@
-use crate::component::{Component, ComponentId, ComponentStore};
+use crate::component::{Component, ComponentId, ComponentPool};
 use crate::entity::transform::TransformComponent;
 use crate::entity::Entity;
 use crate::event::{OnEventContext, OnStartContext, OnUpdateContext};
-use crate::model::Model;
-use crate::{Camera, Collider, CollisionArena};
-use std::collections::hash_map::Keys;
+use crate::system::{System, SystemArgs, SystemFnType};
+use crate::{Collider, CollisionArena};
 use std::collections::{HashMap, VecDeque};
 use std::time::Duration;
 
@@ -17,9 +16,11 @@ pub struct Scene {
     nodes: HashMap<EntityId, Node>,
     root: EntityId,
 
-    /// Container for all components
-    component_store: ComponentStore,
+    components: ComponentPool,
     component_entities: HashMap<ComponentId, EntityId>,
+
+    // Systems
+    systems: Vec<System>,
 
     collision: CollisionArena,
 }
@@ -43,15 +44,18 @@ impl Scene {
             },
         );
 
-        let component_store = ComponentStore::new();
+        let components = ComponentPool::new();
         let component_entities = HashMap::new();
         let collision = CollisionArena::new();
+
+        let systems = vec![];
 
         let mut scene = Self {
             nodes,
             root,
-            component_store,
+            components,
             component_entities,
+            systems,
             collision,
         };
 
@@ -81,7 +85,7 @@ impl Scene {
         for (component_id, entity_id) in self.component_entities.clone() {
             // swap component out
             let mut component = self
-                .component_store
+                .components
                 .swap(&component_id, None)
                 .expect("Component not found, scene corrupted!");
 
@@ -96,7 +100,7 @@ impl Scene {
 
             // swap component back in
             if self
-                .component_store
+                .components
                 .swap(&component_id, Some(component))
                 .is_some()
             {
@@ -106,8 +110,10 @@ impl Scene {
     }
 
     pub fn on_update(&mut self, delta_time: Duration) {
+        self.run_systems();
+
         // do collider logic
-        self.collision.collider_pass(&mut self.component_store);
+        self.collision.collider_pass(&mut self.components);
 
         // update transforms
         self.update_transforms();
@@ -115,7 +121,7 @@ impl Scene {
         for (component_id, entity_id) in self.component_entities.clone() {
             // swap component out
             let mut component = self
-                .component_store
+                .components
                 .swap(&component_id, None)
                 .expect("Component not found, scene corrupted!");
 
@@ -131,7 +137,7 @@ impl Scene {
 
             // swap component back in
             if self
-                .component_store
+                .components
                 .swap(&component_id, Some(component))
                 .is_some()
             {
@@ -147,7 +153,7 @@ impl Scene {
         for (component_id, entity_id) in self.component_entities.clone() {
             // swap component out
             let mut component = self
-                .component_store
+                .components
                 .swap(&component_id, None)
                 .expect("Component not found, scene corrupted!");
 
@@ -163,7 +169,7 @@ impl Scene {
 
             // swap component back in
             if self
-                .component_store
+                .components
                 .swap(&component_id, Some(component))
                 .is_some()
             {
@@ -181,7 +187,7 @@ impl Scene {
             return Err(Error::Other("Entity not found!".to_string()));
         }
 
-        let id = self.component_store.insert(component).unwrap();
+        let id = self.components.insert(component).unwrap();
 
         self.component_entities.insert(id.clone(), entity);
 
@@ -191,26 +197,29 @@ impl Scene {
     }
 
     pub fn get_mut_component<C: Component>(&mut self, id: &ComponentId) -> Option<&mut C> {
-        self.component_store.get_mut(id)
+        self.components.get_mut(id)
     }
 
     pub fn get_ref_component<C: Component>(&self, id: &ComponentId) -> Option<&C> {
-        self.component_store.get_ref(id)
+        self.components.get_ref(id)
     }
 
     pub fn get_mut_first_component<C: Component>(&mut self) -> Option<&mut C> {
-        self.component_store.get_mut_first()
+        self.components.get_mut_first()
     }
 
     pub fn get_ref_first_component<C: Component>(&self) -> Option<&C> {
-        self.component_store.get_ref_first()
+        self.components.get_ref_first()
     }
 
     pub fn get_id_first_component<C: Component>(&self) -> Option<ComponentId> {
-        self.component_store.get_id_first::<C>()
+        self.components.get_id_first()
     }
 
-    pub fn get_first_component_id_from_entity<C: Component>(&self, entity: &EntityId) -> Option<ComponentId> {
+    pub fn get_first_component_id_from_entity<C: Component>(
+        &self,
+        entity: &EntityId,
+    ) -> Option<ComponentId> {
         let entity = &self.nodes.get(entity)?.entity;
         for c in &entity.components {
             if let Some(_) = self.get_ref_component::<C>(&c) {
@@ -224,7 +233,7 @@ impl Scene {
         &mut self,
         ids: [&ComponentId; 2],
     ) -> (Option<&mut C1>, Option<&mut C2>) {
-        self.component_store.get_mut_disjoint_2(ids)
+        self.components.get_mut_disjoint_2(ids)
     }
 
     pub fn add_entity(&mut self, parent: EntityId, name: String) -> Result<EntityId> {
@@ -258,6 +267,19 @@ impl Scene {
 
     pub fn parent(&self, child_id: &EntityId) -> Option<EntityId> {
         self.nodes.get(child_id)?.parent
+    }
+
+    pub fn add_system<A>(&mut self, f: SystemFnType<A>)
+    where
+        A: SystemArgs,
+    {
+        self.systems.push(System::new(f));
+    }
+
+    fn run_systems(&mut self) {
+        for sys in &self.systems {
+            sys.call(&mut self.components);
+        }
     }
 
     fn update_transforms(&mut self) {
