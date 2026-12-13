@@ -46,9 +46,5 @@ impl Collider {
 }
 
 impl Component for Collider {
-    fn on_start(&mut self, scene: &mut crate::Scene, context: crate::OnStartContext) {}
-
-    fn on_update(&mut self, scene: &mut crate::Scene, context: crate::OnUpdateContext) {}
-
     fn on_event(&mut self, scene: &mut crate::Scene, context: crate::OnEventContext) {}
 }

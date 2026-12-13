@@ -17,9 +17,5 @@ pub struct Model {
 }
 
 impl Component for Model {
-    fn on_start(&mut self, _scene: &mut Scene, _context: OnStartContext) {}
-
-    fn on_update(&mut self, _scene: &mut Scene, _context: OnUpdateContext) {}
-
     fn on_event(&mut self, _scene: &mut Scene, _context: OnEventContext) {}
 }

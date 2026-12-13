@@ -110,12 +110,7 @@ impl Engine {
         let mut s = engine.scene.write().unwrap();
         *s = scene;
     }
-
-    pub fn on_start(&self) {
-        let scene_ref = &mut self.scene.write().unwrap();
-        scene_ref.on_start();
-    }
-
+    
     pub fn on_update(&self, delta_time: Duration) {
         let scene_ref = &mut self.scene.write().unwrap();
         scene_ref.on_update(delta_time);

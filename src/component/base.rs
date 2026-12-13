@@ -9,8 +9,6 @@ use crate::{component::ComponentId, error::*};
 use super::super::scene::Scene;
 
 pub trait Component: Any + Send + Sync + 'static {
-    fn on_start(&mut self, scene: &mut Scene, context: OnStartContext);
-    fn on_update(&mut self, scene: &mut Scene, context: OnUpdateContext);
     fn on_event(&mut self, scene: &mut Scene, context: OnEventContext);
 }
 
@@ -26,24 +24,6 @@ impl DynComponentRef {
         let id = ComponentId::new();
         let inner = Box::new(component);
         Self { type_id, id, inner }
-    }
-
-    pub fn try_on_start(
-        &mut self,
-        scene: &mut Scene,
-        context: OnStartContext,
-    ) -> TryLockResult<()> {
-        self.inner.on_start(scene, context);
-        Ok(())
-    }
-
-    pub fn try_on_update(
-        &mut self,
-        scene: &mut Scene,
-        context: OnUpdateContext,
-    ) -> TryLockResult<()> {
-        self.inner.on_update(scene, context);
-        Ok(())
     }
 
     pub fn try_on_event(
@@ -85,5 +65,9 @@ impl DynComponentRef {
 
     pub fn id(&self) -> ComponentId {
         self.id.clone()
+    }
+
+    pub fn is<C: 'static>(&self) -> bool {
+        self.type_id == any::TypeId::of::<C>()
     }
 }

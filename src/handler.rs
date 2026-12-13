@@ -32,7 +32,7 @@ impl ApplicationHandler for EngineHandler {
         let engine = get_engine();
         let mut engine = engine.write().unwrap();
         engine.set_window(window);
-        engine.on_start();
+        // where on_start used to be TODO remove this when necessary
     }
 
     fn window_event(

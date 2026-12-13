@@ -3,7 +3,7 @@ use cgmath::{Matrix4, Zero};
 use crate::{
     event::{OnEventContext, OnStartContext, OnUpdateContext},
     transform::Transform,
-    AxisAlignedBoundingBox, Vector3,
+    AxisAlignedBoundingBox, CallContext, QueriedMut, SystemResult, TransformComponent, Vector3,
 };
 
 use super::{component::Component, scene::Scene};
@@ -44,17 +44,34 @@ pub const OPENGL_TO_WGPU_MATRIX: cgmath::Matrix4<f32> = cgmath::Matrix4::from_co
     cgmath::Vector4::new(0.0, 0.0, 0.5, 1.0),
 );
 
-impl Component for Camera {
-    fn on_start(&mut self, _scene: &mut Scene, _context: OnStartContext) {}
+pub fn update_camera_proj<'a>(
+    args: (QueriedMut<'a, Camera>, QueriedMut<'a, TransformComponent>),
+    ctx: &mut CallContext,
+) -> SystemResult {
+    let (camera, camera_transform) = args;
+    let cam_entity = ctx.compositions.get_entity(&camera.component_id);
+    let trans_entity = ctx.compositions.get_entity(&camera_transform.component_id);
+    let camera = camera.component;
+    let camera_transform = camera_transform.component;
 
-    fn on_update(&mut self, scene: &mut Scene, context: OnUpdateContext) {
-        // update projection matrix from entity's transform
-        let camera_transform = scene.get_mut_transform(&context.entity);
-        let proj = cgmath::perspective(cgmath::Deg(self.fovy), self.aspect, self.znear, self.zfar);
-        self.view_projection_matrix =
-            OPENGL_TO_WGPU_MATRIX * proj * camera_transform.global().inverse().as_matrix();
+    if cam_entity != trans_entity {
+        return SystemResult::Ok; // pass
     }
 
+    // update projection matrix from entity's transform
+    let proj = cgmath::perspective(
+        cgmath::Deg(camera.fovy),
+        camera.aspect,
+        camera.znear,
+        camera.zfar,
+    ); // TODO refactor this for camera
+    camera.view_projection_matrix =
+        OPENGL_TO_WGPU_MATRIX * proj * camera_transform.global().inverse().as_matrix();
+
+    SystemResult::Ok
+}
+
+impl Component for Camera {
     fn on_event(&mut self, _scene: &mut Scene, _context: OnEventContext) {}
 }
 

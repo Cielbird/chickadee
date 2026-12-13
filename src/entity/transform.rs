@@ -1,3 +1,4 @@
+// TODO move out of entity module: not special anymore
 use crate::{transform::Transform, Component, Vector3};
 
 /// Component that represents a transform in the entity hierarchy.
@@ -84,10 +85,6 @@ impl TransformComponent {
 }
 
 impl Component for TransformComponent {
-    fn on_start(&mut self, _scene: &mut crate::Scene, _context: crate::OnStartContext) {}
-
-    fn on_update(&mut self, _scene: &mut crate::Scene, _context: crate::OnUpdateContext) {}
-
     fn on_event(&mut self, _scene: &mut crate::Scene, _context: crate::OnEventContext) {}
 }
 

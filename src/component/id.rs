@@ -1,5 +1,6 @@
 use uuid::Uuid;
 
+// TODO should be copy
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ComponentId {
     id: Uuid,

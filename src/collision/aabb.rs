@@ -93,10 +93,6 @@ impl AxisAlignedBoundingBox {
 
 // colliders could be treated seperately
 impl Component for AxisAlignedBoundingBox {
-    fn on_start(&mut self, _scene: &mut crate::Scene, _context: crate::OnStartContext) {}
-
-    fn on_update(&mut self, _scene: &mut crate::Scene, _context: crate::OnUpdateContext) {}
-
     fn on_event(&mut self, _scene: &mut crate::Scene, _context: crate::OnEventContext) {}
 }
 
