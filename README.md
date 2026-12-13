@@ -4,15 +4,20 @@ help from tim-lappe setting up `wgpu` with `winit`
 
 big help from https://sotrh.github.io/learn-wgpu/
 
-the purpose of this engine is to be simple and easy to use. i am using it for personal projects.
+the goal is to build a performant ECS engine, using rust's type system to do 
+some cool abstractions. i am using it for personal projects.
 
 ## features
 
-- *entity* hierachy of inherited 3d transformations
-- game logic written with *components*
-- simple box colliders
+- *entity* hierarchy
+- game logic written entirely with *components* and *systems* 
+- heavy inspiration from real-time operating systems
+  - systems are like RTOS tasks
+  - component pools are resources
+  - built for multithreading
+- simple box collision system
 - easily add Models to entities from `obj` files
-- retro asthetic
+- a retro aesthetic: CRT-like rendering shader
 
 ## cross-compilation for windows x86
 
