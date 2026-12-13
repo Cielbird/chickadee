@@ -9,9 +9,9 @@ some cool abstractions. i am using it for personal projects.
 
 ## features
 
-- *entity* hierarchy
-- game logic written entirely with *components* and *systems* 
-- heavy inspiration from real-time operating systems
+- entity hierarchy
+- game logic written entirely with components and systems 
+  - heavy inspiration from real-time operating systems
   - systems are like RTOS tasks
   - component pools are resources
   - built for multithreading

@@ -1,11 +1,10 @@
-use std::{marker::PhantomData, time::Duration};
+use std::time::Duration;
 
 use crate::{
     component::ComponentPool,
     entity::{composition::CompositionTable, store::EntityStore},
     Query,
 };
-
 
 pub enum SystemResult {
     Ok,
@@ -19,7 +18,7 @@ pub enum SystemTrigger {
 
 pub struct BoxedSystem {
     inner: Box<dyn SystemTrait>,
-    trigger: SystemTrigger,
+    _trigger: SystemTrigger, // TODO use
 }
 impl BoxedSystem {
     pub fn new<Q>(query: Q, func: SystemFnType<Q>, trig: SystemTrigger) -> Self
@@ -28,7 +27,7 @@ impl BoxedSystem {
     {
         Self {
             inner: Box::new(System::new(query, func)),
-            trigger: trig,
+            _trigger: trig,
         }
     }
 
@@ -83,10 +82,7 @@ impl<Q: Query> System<Q> {
     }
 
     pub(crate) fn new(query: Q, func: SystemFnType<Q>) -> Self {
-        Self {
-            query,
-            func,
-        }
+        Self { query, func }
     }
 }
 
@@ -96,4 +92,4 @@ pub struct CallContext<'a> {
     pub period: Duration,
 }
 
-pub type SystemFnType<Q: Query> = fn(Q::Response<'_>, &mut CallContext) -> SystemResult;
+pub type SystemFnType<Q> = fn(<Q as Query>::Response<'_>, &mut CallContext) -> SystemResult;

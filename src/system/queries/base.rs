@@ -1,5 +1,6 @@
 use crate::{
-    CallContext, Component, SystemFnType, SystemResult, component::{ComponentId, ComponentPool},
+    component::{ComponentId, ComponentPool},
+    CallContext, Component, SystemFnType, SystemResult,
 };
 
 pub trait SystemArgs: Sized + 'static {}

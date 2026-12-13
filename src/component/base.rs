@@ -3,7 +3,7 @@ use std::{
     sync::TryLockResult,
 };
 
-use crate::event::{OnEventContext, OnStartContext, OnUpdateContext};
+use crate::event::OnEventContext;
 use crate::{component::ComponentId, error::*};
 
 use super::super::scene::Scene;

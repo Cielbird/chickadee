@@ -1,5 +1,7 @@
 use crate::{
-    Collider, Scene, component::{ComponentId, ComponentPool}, entity::{EntityId, transform::TransformComponent},
+    component::{ComponentId, ComponentPool},
+    entity::{transform::TransformComponent, EntityId},
+    Collider,
 };
 
 pub struct CollisionArena {
@@ -38,15 +40,15 @@ impl CollisionArena {
 
                 let (a_trans, b_trans) = components
                     .get_mut_disjoint_2::<TransformComponent, TransformComponent>([
-                        &a_trans, &b_trans,
+                        a_trans, b_trans,
                     ]);
                 let a_trans = a_trans.unwrap();
                 let b_trans = b_trans.unwrap();
 
                 let vec = Collider::get_correction_vec(
-                    &col_a,
+                    col_a,
                     &a_trans.global(),
-                    &col_b,
+                    col_b,
                     &b_trans.global(),
                 );
 
@@ -70,15 +72,15 @@ impl CollisionArena {
 
                 let (a_trans, b_trans) = components
                     .get_mut_disjoint_2::<TransformComponent, TransformComponent>([
-                        &a_trans, &b_trans,
+                        a_trans, b_trans,
                     ]);
                 let a_trans = a_trans.unwrap();
                 let b_trans = b_trans.unwrap();
 
                 let vec = Collider::get_correction_vec(
-                    &col_a,
+                    col_a,
                     &a_trans.global(),
-                    &col_b,
+                    col_b,
                     &b_trans.global(),
                 );
 

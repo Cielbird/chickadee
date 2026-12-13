@@ -197,7 +197,7 @@ impl MainRenderPipeline {
 
                 Self::draw_model(
                     model,
-                    &transform,
+                    transform,
                     camera,
                     device,
                     queue,
@@ -210,7 +210,7 @@ impl MainRenderPipeline {
         Ok(())
     }
 
-
+    #[allow(clippy::too_many_arguments)]
     pub fn draw_model(
         model: &mut Model,
         transform: &TransformComponent,
@@ -237,6 +237,7 @@ impl MainRenderPipeline {
         Ok(())
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn draw_mesh(
         model: &mut Model,
         mesh_index: usize,

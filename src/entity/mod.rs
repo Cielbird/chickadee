@@ -1,7 +1,7 @@
 mod base;
+pub mod composition;
+pub mod store;
 /// Module for entities and the entity graph
 pub mod transform;
-pub mod store;
-pub mod composition;
 
 pub use base::*;

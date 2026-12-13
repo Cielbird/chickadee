@@ -147,7 +147,7 @@ impl Scene {
     ) -> Option<ComponentId> {
         let entity = self.entities.get(entity)?;
         for c in &entity.components {
-            if let Some(_) = self.get_ref_component::<C>(&c) {
+            if self.get_ref_component::<C>(c).is_some() {
                 return Some(c.clone());
             }
         }
@@ -188,7 +188,6 @@ impl Scene {
     }
 
     fn run_systems(&mut self) {
-        // TODO systems need to be iterable
         for sys in &self.systems {
             sys.invoke(
                 &mut self.components,
@@ -252,7 +251,7 @@ impl Scene {
                 current.clear_dirty();
                 let children = self.entities.children(&next).unwrap();
                 for child in children {
-                    frontier.push_front(child.clone());
+                    frontier.push_front(*child);
                 }
             }
         }

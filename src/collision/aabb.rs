@@ -1,4 +1,4 @@
-use cgmath::{vec3, InnerSpace};
+use cgmath::vec3;
 
 use crate::{transform::Transform, Component, Vector3};
 

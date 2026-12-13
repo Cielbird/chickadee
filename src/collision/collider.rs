@@ -39,12 +39,12 @@ impl Collider {
         let min = position - dimensions;
         let max = position + dimensions;
         Self {
-            shape: ColliderShape::AABB(AxisAlignedBoundingBox::new(min, max)),
+            shape: ColliderShape::Aabb(AxisAlignedBoundingBox::new(min, max)),
             dynamic,
         }
     }
 }
 
 impl Component for Collider {
-    fn on_event(&mut self, scene: &mut crate::Scene, context: crate::OnEventContext) {}
+    fn on_event(&mut self, _scene: &mut crate::Scene, _context: crate::OnEventContext) {}
 }

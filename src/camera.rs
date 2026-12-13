@@ -1,9 +1,8 @@
 use cgmath::{Matrix4, Zero};
 
 use crate::{
-    event::{OnEventContext, OnStartContext, OnUpdateContext},
-    transform::Transform,
-    AxisAlignedBoundingBox, CallContext, QueriedMut, SystemResult, TransformComponent, Vector3,
+    event::OnEventContext, transform::Transform, AxisAlignedBoundingBox, CallContext, QueriedMut,
+    SystemResult, TransformComponent, Vector3,
 };
 
 use super::{component::Component, scene::Scene};
@@ -157,12 +156,10 @@ impl Camera {
         let ndc_x = c.x / c.w;
         let ndc_y = c.y / c.w;
         let ndc_z = c.z / c.w;
-        ndc_x >= -1.0
-            && ndc_x <= 1.0
-            && ndc_y >= -1.0
-            && ndc_y <= 1.0
-            && ndc_z >= 0.0
-            && ndc_z <= 1.0
+
+        (-1.0..=1.0).contains(&ndc_x)
+            && (-1.0..=1.0).contains(&ndc_y)
+            && (-1.0..=1.0).contains(&ndc_z)
     }
 }
 

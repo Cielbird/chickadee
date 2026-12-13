@@ -39,27 +39,27 @@ impl ComponentPool {
         let idx = self.index_of(id)?;
         let comp = &mut self.inner[idx];
 
-        Some(comp.downcast_mut().ok()?)
+        comp.downcast_mut().ok()
     }
 
     pub(crate) fn get_ref<C: Component>(&self, id: &super::ComponentId) -> Option<&C> {
         let comp = &self.inner[self.index_of(id)?];
 
-        Some(comp.downcast_ref().ok()?)
+        comp.downcast_ref().ok()
     }
 
     pub(crate) fn get_mut_first<C: Component>(&mut self) -> Option<&mut C> {
         let idx = self.inner.iter().position(|c| c.is::<C>())?;
         let comp = &mut self.inner[idx];
 
-        Some(comp.downcast_mut().ok()?)
+        comp.downcast_mut().ok()
     }
 
     pub(crate) fn get_ref_first<C: Component>(&self) -> Option<&C> {
         let idx = self.inner.iter().position(|c| c.is::<C>())?;
         let comp = &self.inner[idx];
 
-        Some(comp.downcast_ref().ok()?)
+        comp.downcast_ref().ok()
     }
 
     pub(crate) fn get_id_first(&self) -> Option<super::ComponentId> {
@@ -121,7 +121,7 @@ impl ComponentPool {
                     Err(_) => (None, None, None), // index out of bounds
                 }
             }
-            _ => panic!("Error getting disjoint !") // TODO should return a result
+            _ => panic!("Error getting disjoint !"), // TODO should return a result
         }
     }
 

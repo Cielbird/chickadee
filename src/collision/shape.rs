@@ -3,7 +3,7 @@ use crate::{transform::Transform, Vector3};
 use super::aabb::AxisAlignedBoundingBox;
 
 pub enum ColliderShape {
-    AABB(AxisAlignedBoundingBox),
+    Aabb(AxisAlignedBoundingBox),
 }
 
 impl ColliderShape {
@@ -14,7 +14,7 @@ impl ColliderShape {
         b_transform: &Transform,
     ) -> Option<Vector3> {
         match (a, b) {
-            (ColliderShape::AABB(a), ColliderShape::AABB(b)) => {
+            (ColliderShape::Aabb(a), ColliderShape::Aabb(b)) => {
                 AxisAlignedBoundingBox::aabb_correction_vec(a, a_transform, b, b_transform)
             }
         }
@@ -27,7 +27,7 @@ impl ColliderShape {
         other_transform: &Transform,
     ) -> bool {
         match (self, other) {
-            (ColliderShape::AABB(aabb), ColliderShape::AABB(other_aabb)) => {
+            (ColliderShape::Aabb(aabb), ColliderShape::Aabb(other_aabb)) => {
                 AxisAlignedBoundingBox::contains_aabb(aabb, transform, other_aabb, other_transform)
             }
         }

@@ -1,15 +1,9 @@
 use crate::{
     component::Component,
-    entity::transform::TransformComponent,
     model::{Material, Mesh},
-    Camera,
 };
 
-use super::super::{
-    error::*,
-    event::{OnEventContext, OnStartContext, OnUpdateContext},
-    scene::Scene,
-};
+use super::super::{event::OnEventContext, scene::Scene};
 
 pub struct Model {
     pub meshes: Vec<Mesh>,

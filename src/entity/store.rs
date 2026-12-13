@@ -1,10 +1,6 @@
 use std::collections::HashMap;
 
-use crate::{
-    component::ComponentId,
-    entity::{composition::CompositionTable, Entity},
-    EntityId,
-};
+use crate::{component::ComponentId, entity::Entity, EntityId};
 
 use crate::error::*;
 
@@ -72,7 +68,7 @@ impl EntityStore {
         self.root
     }
 
-    pub fn get(&self, entity: &EntityId) -> Option<&Entity> {
+    pub(crate) fn get(&self, entity: &EntityId) -> Option<&Entity> {
         Some(&self.nodes.get(entity)?.entity)
     }
 

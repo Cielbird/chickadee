@@ -1,17 +1,17 @@
 use std::collections::HashMap;
 
-use crate::{EntityId, component::ComponentId};
+use crate::{component::ComponentId, EntityId};
 
 // Associates entities with the components that are compose them
 #[derive(Debug, Clone)]
 pub struct CompositionTable {
-    pub map: HashMap<ComponentId, EntityId>
+    pub map: HashMap<ComponentId, EntityId>,
 }
 
 impl CompositionTable {
     pub fn new() -> Self {
         Self {
-            map: HashMap::new()
+            map: HashMap::new(),
         }
     }
 
@@ -19,4 +19,3 @@ impl CompositionTable {
         self.map.get(component).copied()
     }
 }
-

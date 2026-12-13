@@ -59,18 +59,17 @@ impl Mesh {
 
     /// Gets the GPU buffers for the mesh, None if they need to be updated
     pub fn buffers_ref(&mut self) -> Option<&MeshBuffers> {
-        return self.buffers.as_ref();
+        self.buffers.as_ref()
     }
 
     /// Gets the bounding box of the mesh
     pub fn aabb_ref(&mut self) -> &AxisAlignedBoundingBox {
-        if self.bounding_box.is_some() {
-            return self.bounding_box.as_ref().unwrap();
+        if self.bounding_box.is_none() {
+            // need to update bounding box
+            self.update_bounding_box();
         }
 
-        // need to update bounding box
-        self.update_bounding_box();
-        return self.bounding_box.as_ref().unwrap();
+        self.bounding_box.as_ref().unwrap()
     }
 
     pub fn num_indices(&self) -> usize {

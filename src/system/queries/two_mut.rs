@@ -8,7 +8,7 @@ use crate::{
 // component ref (mut, ref)
 pub struct TwoMut<C1: Component, C2: Component>(PhantomData<(C1, C2)>);
 
-pub fn two_mut<C1: Component, C2: Component>() -> TwoMut<C1, C2>{
+pub fn two_mut<C1: Component, C2: Component>() -> TwoMut<C1, C2> {
     TwoMut(PhantomData)
 }
 
@@ -54,12 +54,12 @@ impl<C1: Component, C2: Component> TwoMut<C1, C2> {
             .map(|(idx, _)| idx)
             .collect::<Vec<usize>>();
 
-        for c1_idx in 0..c1_positions.len() {
-            for c2_idx in 0..c2_positions.len() {
-                let c1_pos = c1_positions[c1_idx];
-                let c2_pos = c2_positions[c2_idx];
-                let [c1, c2]: [&mut DynComponentRef; 2] =
-                    components.inner.get_disjoint_mut([c1_pos, c2_pos]).unwrap();
+        for c1_pos in &c1_positions {
+            for c2_pos in &c2_positions {
+                let [c1, c2]: [&mut DynComponentRef; 2] = components
+                    .inner
+                    .get_disjoint_mut([*c1_pos, *c2_pos])
+                    .unwrap();
 
                 let resp = callback(
                     (
@@ -101,7 +101,7 @@ impl<C1: Component, C2: Component> TwoMut<C1, C2> {
             .collect::<Vec<usize>>();
 
         for c1_idx in 0..positions.len() {
-            for c2_idx in (c1_idx+1)..positions.len() {
+            for c2_idx in (c1_idx + 1)..positions.len() {
                 let c1_pos = positions[c1_idx];
                 let c2_pos = positions[c2_idx];
                 let [c1, c2]: [&mut DynComponentRef; 2] =
